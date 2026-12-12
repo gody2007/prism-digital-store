@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prism — Owner Dashboard</title>
+  <link rel="stylesheet" href="owner.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="index.html" aria-label="Back to store">PRISM<span>.</span></a>
+    <nav aria-label="Owner navigation">
+      <button class="nav-item active" type="button" data-section="overview">Overview</button>
+      <button class="nav-item" type="button" data-section="products">Products</button>
+      <button class="nav-item" type="button" data-section="orders">Orders</button>
+      <button class="nav-item" type="button" data-section="payout">Payout</button>
+      <button class="nav-item" type="button" data-section="settings">Settings</button>
+    </nav>
+  </aside>
+
+  <main>
+    <header class="dashboard-header">
+      <div>
+        <p class="eyebrow">Owner dashboard</p>
+        <h1 id="section-title">Overview</h1>
+      </div>
+      <button class="primary-button" id="export-button" type="button">Export CSV</button>
+    </header>
+
+    <section class="dashboard-section active" id="overview">
+      <div class="metrics">
+        <article><span>Net sales</span><strong id="net-sales">$342.00</strong><small>+18% this month</small></article>
+        <article><span>Orders</span><strong id="order-count">12</strong><small>3 in the last 7 days</small></article>
+        <article><span>Customers</span><strong id="customer-count">9</strong><small>2 repeat buyers</small></article>
+        <article><span>Available payout</span><strong id="payout-value">$0.00</strong><small>Demo balance</small></article>
+      </div>
+
+      <div class="overview-grid">
+        <article class="panel">
+          <div class="panel-head"><h2>Recent sales</h2><button type="button" data-go="orders">View all</button></div>
+          <div id="recent-orders" class="table-wrap"></div>
+        </article>
+        <article class="panel">
+          <div class="panel-head"><h2>Sales</h2><span>Last 7 days</span></div>
+          <div class="chart" aria-label="Sales chart">
+            <div><i style="height:36%"></i><span>M</span></div>
+            <div><i style="height:58%"></i><span>T</span></div>
+            <div><i style="height:44%"></i><span>W</span></div>
+            <div><i style="height:72%"></i><span>T</span></div>
+            <div><i style="height:51%"></i><span>F</span></div>
+            <div><i style="height:88%"></i><span>S</span></div>
+            <div><i style="height:66%"></i><span>S</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="dashboard-section" id="products">
+      <div class="panel full-panel">
+        <div class="panel-head">
+          <h2>Catalog</h2>
+          <button class="primary-button" id="add-product-button" type="button">Add product</button>
+        </div>
+        <div id="product-table" class="table-wrap"></div>
+      </div>
+    </section>
+
+    <section class="dashboard-section" id="orders">
+      <div class="panel full-panel">
+        <div class="panel-head"><h2>Orders</h2><span id="order-status">All orders</span></div>
+        <div id="orders-table" class="table-wrap"></div>
+      </div>
+    </section>
+
+    <section class="dashboard-section" id="payout">
+      <div class="payout-grid">
+        <article class="panel balance-panel">
+          <p class="eyebrow">Available for payout</p>
+          <strong id="balance">$342.00</strong>
+          <button class="primary-button" id="request-payout" type="button">Request payout</button>
+          <small>Demo only — no funds will move.</small>
+        </article>
+        <article class="panel">
+          <div class="panel-head"><h2>Payout history</h2></div>
+          <div id="payout-history" class="table-wrap"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="dashboard-section" id="settings">
+      <form class="settings-form" id="settings-form">
+        <article class="panel settings-panel">
+          <h2>Store settings</h2>
+          <label>Store name<input id="store-name" value="Prism" required></label>
+          <label>Support email<input id="support-email" type="email" value="hello@example.com" required></label>
+          <label>Store status
+            <select id="store-status"><option value="open">Open</option><option value="paused">Paused</option></select>
+          </label>
+          <button class="primary-button" type="submit">Save settings</button>
+        </article>
+      </form>
+    </section>
+  </main>
+
+  <dialog id="product-dialog">
+    <form id="product-form" class="product-form">
+      <h2>Add product</h2>
+      <label>Product name<input id="new-product-name" maxlength="50" required></label>
+      <label>Category
+        <select id="new-product-category"><option>Template</option><option>Guide</option><option>Asset</option></select>
+      </label>
+      <label>Price (USD)<input id="new-product-price" type="number" min="1" step="1" required></label>
+      <div class="dialog-actions">
+        <button id="cancel-product" type="button">Cancel</button>
+        <button class="primary-button" type="submit">Add product</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="owner.js"></script>
+</body>
+</html>

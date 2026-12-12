@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171714">
+  <meta name="description" content="A mobile-first shop for premium digital products">
+  <title>Prism — Digital Products</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Prism home">PRISM<span>.</span></a>
+    <div class="header-actions">
+      <a class="owner-link" href="owner.html">Owner dashboard</a>
+      <button class="search-toggle" id="search-toggle" type="button" aria-label="Search products" aria-expanded="false">Search</button>
+      <button class="cart-button" id="cart-button" type="button" aria-label="Open cart">
+        Cart <span id="cart-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <button class="install-banner" id="install-banner" type="button" aria-label="Install Prism app" hidden>
+    Install Prism app <span>↓</span>
+  </button>
+
+  <div class="search-bar" id="search-bar">
+    <label for="product-search">Search products</label>
+    <input id="product-search" type="search" placeholder="Try “template” or “guide”" autocomplete="off">
+  </div>
+
+  <main id="top">
+    <section class="hero">
+      <p class="eyebrow">Digital goods / 2026</p>
+      <h1>Make better work.<br><em>Start here.</em></h1>
+      <p class="hero-copy">Practical templates and assets made for creators, founders, and independent teams.</p>
+    </section>
+
+    <section class="shop" aria-labelledby="shop-title">
+      <div class="shop-heading">
+        <h2 id="shop-title">Best sellers</h2>
+        <div class="filters" aria-label="Filter products">
+          <button class="active" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="template" aria-pressed="false">Templates</button>
+          <button type="button" data-filter="guide" aria-pressed="false">Guides</button>
+          <button type="button" data-filter="asset" aria-pressed="false">Assets</button>
+        </div>
+      </div>
+
+      <div class="product-grid" id="product-grid">
+        <article class="product" data-category="template" data-id="1">
+          <div class="product-art art-coral">
+            <div class="document">
+              <span>STRATEGY</span>
+              <strong>OS</strong>
+              <small>Business plan / 48 pages</small>
+            </div>
+          </div>
+          <div class="product-info">
+            <div><h3>Strategy OS</h3><p>Notion + PDF</p></div>
+            <button class="add-button" type="button" data-id="1" aria-label="Add Strategy OS to cart">$29</button>
+          </div>
+        </article>
+
+        <article class="product" data-category="guide" data-id="2">
+          <div class="product-art art-blue">
+            <div class="book">
+              <span>THE CREATOR</span>
+              <strong>PLAY<br>BOOK</strong>
+            </div>
+          </div>
+          <div class="product-info">
+            <div><h3>Creator Playbook</h3><p>PDF guide</p></div>
+            <button class="add-button" type="button" data-id="2" aria-label="Add Creator Playbook to cart">$18</button>
+          </div>
+        </article>
+
+        <article class="product" data-category="asset" data-id="3">
+          <div class="product-art art-yellow">
+            <div class="type-kit">
+              <span>Aa</span>
+              <strong>TYPE<br>KIT</strong>
+              <small>24 display styles</small>
+            </div>
+          </div>
+          <div class="product-info">
+            <div><h3>Bold Type Kit</h3><p>Fonts + specimens</p></div>
+            <button class="add-button" type="button" data-id="3" aria-label="Add Bold Type Kit to cart">$24</button>
+          </div>
+        </article>
+
+        <article class="product" data-category="template" data-id="4">
+          <div class="product-art art-green">
+            <div class="invoice">
+              <div>INVOICE / 004</div>
+              <div class="invoice-line"></div>
+              <div class="invoice-line short"></div>
+              <strong>$4,800</strong>
+            </div>
+          </div>
+          <div class="product-info">
+            <div><h3>Freelance Kit</h3><p>Sheets + templates</p></div>
+            <button class="add-button" type="button" data-id="4" aria-label="Add Freelance Kit to cart">$21</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="creator">
+      <p class="eyebrow">Built by independent makers</p>
+      <h2>Useful products,<br><em>not digital clutter.</em></h2>
+      <p>Every purchase supports a small creator and includes lifetime access to product updates.</p>
+    </section>
+  </main>
+
+  <aside class="cart-drawer" id="cart-drawer" aria-hidden="true" aria-label="Shopping cart">
+    <div class="cart-head">
+      <h2>Your cart</h2>
+      <button id="close-cart" type="button" aria-label="Close cart">×</button>
+    </div>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-footer">
+      <div class="cart-total"><span>Total</span><strong id="cart-total">$0</strong></div>
+      <button class="checkout-button" id="checkout-button" type="button">Demo checkout</button>
+      <p>Demo only — no real payment is processed.</p>
+    </div>
+  </aside>
+  <button class="cart-backdrop" id="cart-backdrop" type="button" aria-label="Close cart"></button>
+
+  <dialog id="checkout-dialog">
+    <form class="checkout-copy" id="checkout-form">
+      <span class="eyebrow">Secure demo checkout</span>
+      <h2>Complete your order.</h2>
+      <label>Full name<input id="checkout-name" autocomplete="name" required></label>
+      <label>Email address<input id="checkout-email" type="email" autocomplete="email" required></label>
+      <label>Payment method
+        <select id="checkout-method"><option value="card">Demo card</option><option value="paypal">Demo PayPal</option></select>
+      </label>
+      <div class="checkout-summary"><span>Order total</span><strong id="checkout-total">$0</strong></div>
+      <button type="submit">Complete demo order</button>
+      <p>No real payment is processed.</p>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
