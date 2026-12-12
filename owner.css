@@ -115,6 +115,7 @@ main { margin-left: 210px; min-height: 100vh; padding: 28px 32px 50px; }
 .data-table td { height: 58px; border-top: 1px solid var(--line); font-size: 12px; }
 .data-table th, .data-table td { padding: 0 16px; }
 .status { display: inline-flex; border-radius: 20px; padding: 5px 8px; background: #dde7d3; font-size: 10px; }
+.product-action { border: 0; border-bottom: 1px solid var(--muted); padding: 2px 0; color: var(--muted); background: transparent; font-size: 11px; }
 
 .chart {
   height: 260px;

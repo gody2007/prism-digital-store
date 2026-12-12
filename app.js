@@ -20,6 +20,9 @@ const cartItems = document.querySelector("#cart-items");
 const cartCount = document.querySelector("#cart-count");
 const cartTotal = document.querySelector("#cart-total");
 const checkoutDialog = document.querySelector("#checkout-dialog");
+const productDialog = document.querySelector("#product-dialog");
+const detailAdd = document.querySelector("#detail-add");
+let activeDetailId = null;
 
 function saveCart() {
   localStorage.setItem("prism-cart", JSON.stringify(cart));
@@ -138,6 +141,12 @@ document.querySelector("#checkout-button").addEventListener("click", () => {
   checkoutDialog.showModal();
 });
 
+document.querySelector("#clear-cart").addEventListener("click", () => {
+  cart = [];
+  saveCart();
+  renderCart();
+});
+
 document.querySelector("#checkout-form").addEventListener("submit", event => {
   event.preventDefault();
   const name = document.querySelector("#checkout-name").value.trim();
@@ -192,6 +201,38 @@ document.querySelectorAll(".filters button").forEach(button => {
     document.querySelectorAll(".filters button").forEach(item => {
       item.classList.remove("active");
       item.setAttribute("aria-pressed", "false");
+    });
+
+    const productDescriptions = {
+      "1": "A complete operating system for planning positioning, goals, offers, and weekly execution.",
+      "2": "A practical guide for building consistent content, offers, and audience trust.",
+      "3": "A bold display type collection with specimen sheets and editable starter layouts.",
+      "4": "Proposal, invoice, discovery, and follow-up templates for independent freelancers."
+    };
+
+    document.querySelectorAll(".product").forEach(product => {
+      product.querySelector(".product-art").addEventListener("click", () => {
+        const id = product.dataset.id;
+        const ownerProduct = ownerProducts.find(item => String(item.id) === id);
+        const productInfo = products[id];
+        activeDetailId = id;
+        document.querySelector("#detail-category").textContent = ownerProduct?.category || product.dataset.category;
+        document.querySelector("#detail-name").textContent = productInfo.name;
+        document.querySelector("#detail-description").textContent = productDescriptions[id] || "A premium digital product for practical, independent work.";
+        document.querySelector("#detail-price").textContent = `$${productInfo.price}`;
+        productDialog.showModal();
+      });
+    });
+
+    document.querySelector("#close-product-detail").addEventListener("click", () => productDialog.close());
+
+    detailAdd.addEventListener("click", () => {
+      if (!activeDetailId) return;
+      cart.push(activeDetailId);
+      saveCart();
+      renderCart();
+      productDialog.close();
+      openCart();
     });
     button.classList.add("active");
     button.setAttribute("aria-pressed", "true");

@@ -47,8 +47,14 @@ function renderBalances() {
 
 function renderProducts() {
   document.querySelector("#product-table").innerHTML = table(
-    ["Product", "Category", "Price", "Status"],
-    products.map(product => [product.name, product.category, `$${product.price}`, `<span class="status">${product.status}</span>`])
+    ["Product", "Category", "Price", "Status", "Action"],
+    products.map(product => [
+      product.name,
+      product.category,
+      `$${product.price}`,
+      `<span class="status">${product.status}</span>`,
+      `<button class="product-action" type="button" data-product-id="${product.id}" data-action="${product.status === "Published" ? "pause" : "publish"}">${product.status === "Published" ? "Pause" : "Publish"}</button>`
+    ])
   );
 }
 
@@ -105,6 +111,10 @@ document.querySelector("#product-form").addEventListener("submit", event => {
   products.unshift(product);
   localStorage.setItem("prism-owner-products", JSON.stringify(products));
   renderProducts();
+  window.dispatchEvent(new StorageEvent("storage", {
+    key: "prism-owner-products",
+    newValue: JSON.stringify(products)
+  }));
   event.target.reset();
   productDialog.close();
   showToast(`${product.name} was added.`);
@@ -112,6 +122,17 @@ document.querySelector("#product-form").addEventListener("submit", event => {
 
 document.querySelector("#request-payout").addEventListener("click", () => {
   showToast("Demo payout request recorded.");
+});
+
+document.querySelector("#product-table").addEventListener("click", event => {
+  const actionButton = event.target.closest(".product-action");
+  if (!actionButton) return;
+  const product = products.find(item => String(item.id) === actionButton.dataset.productId);
+  if (!product) return;
+  product.status = actionButton.dataset.action === "pause" ? "Paused" : "Published";
+  localStorage.setItem("prism-owner-products", JSON.stringify(products));
+  renderProducts();
+  showToast(`${product.name} is ${product.status.toLowerCase()}.`);
 });
 
 document.querySelector("#settings-form").addEventListener("submit", event => {

@@ -124,6 +124,7 @@
     <div class="cart-items" id="cart-items"></div>
     <div class="cart-footer">
       <div class="cart-total"><span>Total</span><strong id="cart-total">$0</strong></div>
+      <button class="clear-cart-button" id="clear-cart" type="button">Clear cart</button>
       <button class="checkout-button" id="checkout-button" type="button">Demo checkout</button>
       <p>Demo only — no real payment is processed.</p>
     </div>
@@ -143,6 +144,19 @@
       <button type="submit">Complete demo order</button>
       <p>No real payment is processed.</p>
     </form>
+  </dialog>
+
+  <dialog id="product-dialog">
+    <div class="product-detail">
+      <button class="product-detail-close" id="close-product-detail" type="button" aria-label="Close product details">×</button>
+      <p class="eyebrow" id="detail-category">Digital product</p>
+      <h2 id="detail-name"></h2>
+      <p id="detail-description"></p>
+      <div class="product-detail-footer">
+        <strong id="detail-price"></strong>
+        <button id="detail-add" type="button">Add to cart</button>
+      </div>
+    </div>
   </dialog>
 
   <script src="app.js"></script>
